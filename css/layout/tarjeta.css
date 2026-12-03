@@ -6,19 +6,19 @@ article.card {
   background-color: var(--color-tarjeta);
   border: 1px solid #e2e8f0;
   border-radius: 8px;
-  padding: 16px;
-  width: 220px;
+  padding: 12px;
+  width: 100%;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
   transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
 article.card img {
   width: 100%;
-  height: 140px;
+  height: 120px;
   object-fit: cover;
   border-radius: 6px;
   display: block;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 article.card:hover {
@@ -30,42 +30,41 @@ article.card:hover {
   flex-grow: 1;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: 6px;
+  margin-bottom: 10px;
 }
 
 article.card h2 {
-  margin: 0 0 8px 0;
-  font-size: 1.2rem;
+  margin: 0 0 6px 0;
+  font-size: 1.1rem;
   color: var(--color-principal);
 }
 
 article.card h2::after {
   content: " ¡Oferta!";
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   color: var(--color-secundario);
 }
 
 article.card p {
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   color: #4b5563;
-  margin: 0 0 10px 0;
-}
-
-.card__price-wrapper {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 10px;
+  margin: 0 0 8px 0;
 }
 
 .precio {
+  display: block;
   font-weight: bold;
+  margin-bottom: 8px;
   color: #111827;
 }
 
-.precio-original {
-  font-size: 0.85rem;
-  color: #9ca3af;
-  text-decoration: line-through;
+@media (min-width: 768px) {
+  article.card {
+    width: 220px;
+    padding: 16px;
+  }
+  article.card img {
+    height: 140px;
+  }
 }

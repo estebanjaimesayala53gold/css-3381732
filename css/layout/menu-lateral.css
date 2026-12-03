@@ -1,13 +1,14 @@
 aside {
-  width: 180px;
+  width: 100%;
   background-color: #ffffff;
-  padding: 15px;
+  padding: 10px;
   border-radius: 8px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
   height: fit-content;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 15px;
+  flex-shrink: 0;
 }
 
 aside ul {
@@ -15,15 +16,19 @@ aside ul {
   padding: 0;
   margin: 0;
   display: flex;
-  flex-direction: column;
-  gap: 10px;
+  flex-direction: row;
+  overflow-x: auto;
+  white-space: nowrap;
+  gap: 15px;
+  padding-bottom: 5px;
 }
 
 aside a {
   display: block;
-  padding: 8px 10px;
+  padding: 6px 8px;
   color: var(--color-texto);
   text-decoration: none;
+  font-size: 0.85rem;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
@@ -40,4 +45,19 @@ aside a:hover {
 aside a:focus {
   outline: 2px solid var(--color-secundario);
   outline-offset: 2px;
+}
+
+@media (min-width: 768px) {
+  aside {
+    width: 180px;
+    padding: 15px;
+  }
+  aside ul {
+    flex-direction: column;
+    overflow-x: visible;
+    white-space: normal;
+  }
+  aside a {
+    font-size: 1rem;
+  }
 }

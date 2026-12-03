@@ -1,29 +1,11 @@
-## Hallazgos: Grid CSS Avanzado
+## Hallazgos: Mobile First y Media Queries
 
-* **Creación y aislamiento de la rama:**
-  Me posicione en la estructura anterior y cree la rama limpia llamada `feature/arquitectura-grid`, tal como lo pidió la guía, para trabajar el nuevo diseño sin afectar el código que ya tenía en Flexbox.
+### 1. La etiqueta viewport como llave maestra del diseño responsivo
+La etiqueta `<meta name="viewport" content="width=device-width, initial-scale=1.0">` es el pilar fundamental de la adaptabilidad en la web móvil. Sin ella, los navegadores de los teléfonos emulan una pantalla de escritorio de gran tamaño y encogen la página entera, obligando al usuario a hacer zoom de forma constante. Al declarar el ancho del viewport igual al ancho del dispositivo (`width=device-width`), se establece una correspondencia real entre los píxeles lógicos del diseño y la pantalla física, permitiendo que las reglas de estilo y las consultas de medios respondan con precisión a las dimensiones del dispositivo.
 
-* **Macro-arquitectura con Grid Areas:**
-  Modifiqué el contenedor principal (`.app-layout`) en el archivo `style.css` para cambiar de Flexbox a **CSS Grid** (`display: grid`).
-  Dibujé el plano de la página usando `grid-template-areas` con las zonas semánticas de mi sitio (`header`, `sidebar`, `contenido` y `footer`), haciendo que la estructura sea sumamente fácil de leer y entender.
-  Definí las filas y columnas maestras (`grid-template-rows` y `grid-template-columns: 250px 1fr`) para fijar el menú lateral y permitir que el contenido central mande el pie de página hacia abajo.
+### 2. Impacto en rendimiento (CPU y Red): Mobile First vs. Desktop First
+* **Mobile First (`min-width`):** Presenta una ventaja sustancial de optimización. Los dispositivos móviles (con recursos de red y CPU más limitados) descargan y procesan primero los estilos base ligeros y esenciales. Las capas de complejidad para pantallas grandes se añaden progresivamente solo si la pantalla cumple con el ancho mínimo requerido, evitando desperdiciar ciclos de procesamiento en reglas innecesarias.
+* **Desktop First (`max-width`):** Sobrecarga el rendimiento del dispositivo móvil, ya que este debe descargar todo el código y las pesadas estructuras diseñadas inicialmente para computadoras de escritorio, para luego anularlas o sobreescribirlas mediante restricciones condicionales, malbaratando ancho de banda y capacidad de cómputo (CPU).
 
-* **Vitrina de productos fluida (Responsive Grid):**
-  Apliqué en el catálogo la regla automática `grid-template-columns: repeat(auto-fit, minmax(280px, 1fr))`, logrando que las tarjetas se acomoden solas según el tamaño de la pantalla del monitor sin necesidad de escribir Media Queries.
-
-* **Simbiosis profesional (Grid + Flexbox):**
-  Cumplí con la regla de oro: usé **Grid** exclusivamente para la estructura grande de la página (macro-arquitectura) y mantuve **Flexbox** dentro de los detalles pequeños y componentes internos (micro-arquitectura), como alinear los botones y elementos de las tarjetas.
-
-* **Protección total de mis archivos:**
-  Integré todo el código de manera limpia y unificada en mi `style.css`, respetando absolutamente todas mis rutas de imágenes, clases y estilos previos .
-1. ¿Por qué usar grid-template-areas hace que el código sea más legible para un humano?
-
-Actúa como un plano arquitectónico visual donde se "pinta" la distribución geométrica de la página mediante nombres semánticos (header, sidebar, contenido, footer), permitiendo comprender la macro-estructura a simple vista en lugar de lidiar con coordenadas numéricas abstractas.
-
-2. ¿Qué magia matemática ocurre cuando combinas auto-fit con minmax() en una galería?
-
-El motor del navegador calcula dinámicamente y en tiempo real cuántas columnas de un ancho mínimo (ej. 280px) caben exactamente en el ancho disponible del contenedor, expandiéndolas de forma equitativa (1fr) para llenar el espacio sobrante de manera fluida y sin requerir Media Queries.
-
-3. ¿Cuál es la regla de oro moderna para decidir cuándo usar Grid y cuándo usar Flexbox?
-
-Grid se emplea para la macro-arquitectura bidimensional (controlar simultáneamente filas y columnas de la estructura general de la página), mientras que Flexbox se reserva para la micro-arquitectura unidimensional (alinear y distribuir elementos internos dentro de un componente menor, como un menú o una tarjeta).
+### 3. Reorganización de zonas mediante Grid Areas sin alterar el HTML
+Las áreas de CSS Grid (*Grid Areas*) permiten definir un mapa visual bidimensional directamente desde las hojas de estilo, asignando nombres lógicos a las celdas del contenedor. Gracias a esto, es posible reubicar, desplazar y cambiar de orden secciones completas (como el encabezado, el menú lateral y el catálogo de productos) en distintas resoluciones sin necesidad de modificar el orden físico de las etiquetas en el código fuente del documento HTML, logrando una total separación entre la estructura semántica y la presentación visual.

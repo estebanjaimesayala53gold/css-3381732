@@ -1,9 +1,13 @@
-main {
-  flex: 1;
-}
-
 .catalogo {
   display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 15px;
+}
+
+@media (min-width: 768px) {
+  .catalogo {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
 }
